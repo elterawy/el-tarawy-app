@@ -153,7 +153,7 @@
           <i data-lucide="tag" class="w-3.5 h-3.5"></i><span>العروض</span>
         </button>
 
-        <button type="button" id="admin-auth-btn" class="inline-flex items-center gap-1.5 text-xs font-bold bg-olive-dark hover:bg-white/15 border border-white/20 px-2.5 sm:px-3 py-2 rounded-full transition min-h-[38px]">
+        <button type="button" id="admin-auth-btn" class="hidden inline-flex items-center gap-1.5 text-xs font-bold bg-olive-dark hover:bg-white/15 border border-white/20 px-2.5 sm:px-3 py-2 rounded-full transition min-h-[38px]">
           <i data-lucide="lock" class="w-3.5 h-3.5 text-gold"></i>
           <span id="admin-auth-text" class="hidden sm:inline">دخول الإدارة</span>
         </button>
@@ -399,7 +399,7 @@
       <i data-lucide="shopping-bag" class="w-5 h-5"></i><span>السلة</span>
       <span id="mob-cart-badge" class="hidden absolute top-1.5 right-[24%] min-w-[16px] h-4 px-1 rounded-full bg-gold text-olive-dark text-[9px] font-extrabold flex items-center justify-center">0</span>
     </button>
-    <button type="button" id="mob-admin-btn" class="flex-1 py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-white/85">
+    <button type="button" id="mob-admin-btn" class="hidden flex-1 py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-white/85">
       <i data-lucide="lock" class="w-5 h-5"></i><span>الإدارة</span>
     </button>
   </nav>
@@ -1292,6 +1292,10 @@
       document.getElementById('nav-admin-btn').classList.toggle('hidden', !logged);
       const hdrLogout = document.getElementById('header-logout-btn');
       if (hdrLogout) hdrLogout.classList.toggle('hidden', !logged);
+      const hdrAuth = document.getElementById('admin-auth-btn');
+      if (hdrAuth) hdrAuth.classList.toggle('hidden', !logged);
+      const mobAdm = document.getElementById('mob-admin-btn');
+      if (mobAdm) mobAdm.classList.toggle('hidden', !logged);
       document.getElementById('admin-auth-text').textContent = logged ? state.session.user : 'دخول الإدارة';
       document.getElementById('status-pill-text').textContent = state.gasUrl ? 'متصل بالسحابة' : 'جاهز';
       const sAdd = document.getElementById('store-add-product-btn');
@@ -1423,7 +1427,26 @@
       applyCardSize(state.cardSize);
 
       // Events
-      document.getElementById('brand-home-btn').addEventListener('click', () => switchView('store'));
+      let _logoTapCount = 0;
+      let _logoTapTimer = null;
+      document.getElementById('brand-home-btn').addEventListener('click', () => {
+        _logoTapCount++;
+        clearTimeout(_logoTapTimer);
+        if (_logoTapCount >= 5) {
+          _logoTapCount = 0;
+          if (state.session) {
+            switchView('admin');
+          } else {
+            document.getElementById('login-code').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+            setTimeout(() => { try { document.getElementById('login-code').focus(); } catch (e) {} }, 120);
+          }
+          return;
+        }
+        _logoTapTimer = setTimeout(() => { _logoTapCount = 0; }, 1800);
+        if (_logoTapCount === 1) switchView('store');
+      });
       document.querySelectorAll('[data-view-tab]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.viewTab)));
       document.querySelectorAll('[data-go-store]').forEach(b => b.addEventListener('click', () => switchView('store')));
       const ob = document.getElementById('offers-back-store-btn');

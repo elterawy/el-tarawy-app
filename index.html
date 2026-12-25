@@ -179,43 +179,31 @@
       <div id="sticky-search-bar" class="bg-white rounded-2xl p-2 sm:p-3 shadow-sm border border-gray-200/90 no-print">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
           <!-- Search -->
-          <div class="md:col-span-6 relative">
+          <div class="md:col-span-7 relative">
             <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
             <input id="search-input" type="search" inputmode="search" placeholder="ابحث بالاسم، الكود (SKU)، أو المواصفات..." class="w-full border border-gray-200 rounded-xl pr-10 pl-3 py-2.5 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-olive text-sm" />
           </div>
 
-          <!-- Category + Sort row (compact side-by-side on mobile) -->
-          <div class="grid grid-cols-2 md:contents gap-2">
-            <div class="md:col-span-3">
-              <select id="filter-cat" class="w-full min-w-0 border border-gray-200 rounded-xl px-2.5 py-2.5 bg-cream focus:outline-none focus:ring-2 focus:ring-olive text-sm font-semibold text-gray-800">
-                <option value="">كل الأقسام</option>
-              </select>
-            </div>
-            <div class="md:col-span-3">
-              <select id="sort-select" class="w-full border border-gray-200 rounded-xl px-2.5 py-2.5 bg-cream focus:outline-none focus:ring-2 focus:ring-olive text-sm font-semibold text-gray-800">
-                <option value="default">الترتيب الافتراضي</option>
-                <option value="best-selling">الأكثر مبيعاً</option>
-                <option value="price-asc">الأقل سعراً</option>
-                <option value="price-desc">الأعلى سعراً</option>
-                <option value="stock-desc" id="opt-sort-stock" class="hidden">الأكثر توفراً</option>
-              <option value="name-asc">الاسم (أ-ي)</option>
+          <!-- Category (clean, full-width on mobile, fits comfortably inside its box) -->
+          <div class="md:col-span-5">
+            <select id="filter-cat" class="w-full min-w-0 border border-gray-200 rounded-xl px-3 py-2.5 bg-cream focus:outline-none focus:ring-2 focus:ring-olive text-sm font-semibold text-gray-800">
+              <option value="">كل الأقسام</option>
             </select>
-          </div>
           </div>
         </div>
 
         <!-- Quick Search Filter Chips -->
-        <div id="quick-filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-print" style="scrollbar-width:thin;">
+        <div id="quick-filter-bar" class="flex items-center gap-2 overflow-x-auto py-1.5 px-0.5 no-scrollbar no-print" style="-webkit-overflow-scrolling:touch;">
           <span class="text-[11px] font-bold text-gray-500 shrink-0 ml-1">بحث سريع:</span>
-          <button type="button" data-qfilter="all" class="qf-chip active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-olive text-white border-olive">الكل</button>
-          <button type="button" data-qfilter="best-selling" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">الأكثر مبيعاً</button>
-          <button type="button" data-qfilter="price-asc" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">الأقل سعراً</button>
-          <button type="button" data-qfilter="price-desc" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">الأعلى سعراً</button>
-          <button type="button" data-qfilter="under-500" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">تحت 500 ج.م</button>
-          <button type="button" data-qfilter="500-2000" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">500 – 2,000 ج.م</button>
-          <button type="button" data-qfilter="over-2000" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">فوق 2,000 ج.م</button>
-          <button type="button" data-qfilter="warranty" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">بضمان رسمي</button>
-          <button type="button" data-qfilter="low" class="qf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition bg-cream text-gray-700 border-gray-200 hover:bg-olive-soft hover:text-olive">كمية محدودة</button>
+          <button type="button" data-qfilter="all" class="qf-chip whitespace-nowrap active shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-olive/10 text-olive border-olive">الكل</button>
+          <button type="button" data-qfilter="best-selling" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">الأكثر مبيعاً</button>
+          <button type="button" data-qfilter="price-asc" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">الأقل سعراً</button>
+          <button type="button" data-qfilter="price-desc" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">الأعلى سعراً</button>
+          <button type="button" data-qfilter="under-500" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">تحت 500 ج.م</button>
+          <button type="button" data-qfilter="500-2000" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">500 – 2,000 ج.م</button>
+          <button type="button" data-qfilter="over-2000" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">فوق 2,000 ج.م</button>
+          <button type="button" data-qfilter="warranty" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">بضمان رسمي</button>
+          <button type="button" data-qfilter="low" class="qf-chip whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-white text-gray-600 border-gray-200 hover:bg-cream hover:text-olive">كمية محدودة</button>
         </div>
 
         <!-- Secondary Row: Count + Per Page + Card Size Switcher -->
@@ -823,7 +811,7 @@
       const q = normDigits(document.getElementById('search-input').value).toLowerCase();
       const cat = document.getElementById('filter-cat').value;
       const wf = '';
-      const sort = document.getElementById('sort-select').value;
+      const sort = 'default';
       const qf = state.quickFilter || 'all';
 
       let list = state.products.filter(p => {
@@ -844,12 +832,29 @@
         return true;
       });
 
+      const MAJOR_CAT_ORDER = {
+        'بوتاجازات': 1, 'ثلاجات': 2, 'غسالات': 3, 'ديب فريزر': 4,
+        'شاشات وتلفزيونات': 5, 'الميكروويف': 6, 'السخانات': 7,
+        'المراوح': 8, 'المكانس': 9, 'المكاوي': 10, 'الكاتل': 11,
+        'تكييفات ومبردات هواء': 12, 'أفران وميكروويف': 13,
+      };
+      const priorityScore = (p) => {
+        const hasReal = Boolean(getRealImgUrl(p));
+        const rank = MAJOR_CAT_ORDER[p.cat] || 99;
+        // Tier 0: verified real-photo major appliances (بوتاجازات، ثلاجات، إلخ)
+        // Tier 1: other products with verified real photos
+        // Tier 2: illustrative-photo products
+        if (hasReal && rank < 99) return rank;
+        if (hasReal) return 100 + rank;
+        return 300 + rank;
+      };
       const effSort = (qf === 'best-selling' || qf === 'price-asc' || qf === 'price-desc') ? qf : sort;
-      if (effSort === 'best-selling') list.sort((a,b) => bestSellingScore(b) - bestSellingScore(a) || b.stock - a.stock);
+      if (effSort === 'best-selling') list.sort((a,b) => bestSellingScore(b) - bestSellingScore(a) || priorityScore(a) - priorityScore(b));
       else if (effSort === 'price-asc') list.sort((a,b) => a.price - b.price);
       else if (effSort === 'price-desc') list.sort((a,b) => b.price - a.price);
       else if (effSort === 'stock-desc') list.sort((a,b) => b.stock - a.stock);
       else if (effSort === 'name-asc') list.sort((a,b) => a.name.localeCompare(b.name, 'ar'));
+      else list.sort((a,b) => priorityScore(a) - priorityScore(b));
       return list;
     }
 
@@ -1254,8 +1259,6 @@
       const logged = Boolean(state.session);
       const isAdmin = logged && state.session.role === 'admin';
       document.getElementById('nav-admin-btn').classList.toggle('hidden', !logged);
-      const sortStockOpt = document.getElementById('opt-sort-stock');
-      if (sortStockOpt) sortStockOpt.classList.toggle('hidden', !isAdmin);
       document.getElementById('admin-auth-text').textContent = logged ? state.session.user : 'دخول الإدارة';
       document.getElementById('status-pill-text').textContent = state.gasUrl ? 'متصل بالسحابة' : 'جاهز';
       const sAdd = document.getElementById('store-add-product-btn');
@@ -1275,7 +1278,7 @@
       const cats = Object.keys(counts).sort((a,b) => a.localeCompare(b, 'ar'));
       const fc = document.getElementById('filter-cat');
       const prev = fc.value;
-      fc.innerHTML = `<option value="">كل الأقسام (${cats.length} قسم • ${fmtNum(activeProds.length)} منتج)</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)} (${fmtNum(counts[c])})</option>`).join('');
+      fc.innerHTML = `<option value="">كل الأقسام</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       if (prev && counts[prev]) fc.value = prev;
       const ec = document.getElementById('ef-cat');
       ec.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
@@ -1416,7 +1419,7 @@
       });
       document.querySelectorAll('.size-btn').forEach(b => b.addEventListener('click', () => applyCardSize(b.dataset.size)));
 
-      ['search-input','filter-cat','sort-select'].forEach(id => {
+      ['search-input','filter-cat'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener(id === 'search-input' ? 'input' : 'change', () => { state.page = 1; renderProducts(); });
       });
@@ -1528,9 +1531,9 @@
             b.classList.toggle('border-gray-200', !on);
           });
           if (val === 'best-selling' || val === 'price-asc' || val === 'price-desc') {
-            document.getElementById('sort-select').value = val;
+            
           } else if (val === 'all') {
-            document.getElementById('sort-select').value = 'default';
+            
           }
           renderProducts();
         });

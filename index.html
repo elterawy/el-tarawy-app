@@ -554,7 +554,7 @@
       <div id="dm-body" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1"></div>
       <div class="p-3.5 bg-cream border-t border-gray-200 flex items-center justify-between gap-3">
         <p id="dm-price" class="text-xl font-extrabold text-olive">0 ج.م</p>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap items-center justify-end gap-2">
           <button id="dm-compare-btn" type="button" class="tap-btn px-3 bg-cream hover:bg-olive-soft border border-olive/30 text-olive font-bold text-xs rounded-xl flex items-center gap-1" title="مقارنة مع صنف آخر"><i data-lucide="scale" class="w-4 h-4"></i><span class="hidden sm:inline">مقارنة</span></button>
           <button id="dm-edit-btn" type="button" class="hidden tap-btn px-4 bg-white border border-olive/30 text-olive font-bold text-xs rounded-xl">تعديل</button>
           <button id="dm-add-btn" type="button" class="tap-btn px-5 bg-olive hover:bg-olive-dark text-white font-bold text-xs rounded-xl flex items-center gap-1.5">
@@ -1139,7 +1139,7 @@
       const imgH = sz === 'sm' ? 'h-28' : (sz === 'lg' ? 'h-60' : 'h-44');
       const pad = sz === 'sm' ? 'p-2.5' : (sz === 'lg' ? 'p-5' : 'p-3.5');
       const titleCls = sz === 'sm' ? 'text-xs' : (sz === 'lg' ? 'text-lg' : 'text-sm sm:text-[15px]');
-      const priceCls = sz === 'sm' ? 'text-sm' : (sz === 'lg' ? 'text-2xl' : 'text-lg');
+      const priceCls = sz === 'sm' ? 'text-sm' : (sz === 'lg' ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg');
       const showDetails = sz !== 'sm';
 
       const grid = document.getElementById('product-grid');
@@ -1185,14 +1185,16 @@
               ${showDetails && p.warranty ? `<div class="text-[10px] font-bold text-olive-dark bg-gold/20 border border-gold/40 rounded-lg px-2.5 py-1 line-clamp-1">${esc(p.warranty)}</div>` : ''}
             </div>
 
-            <!-- Footer: Price + Actions -->
-            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-gray-100 mt-auto">
-              <div class="font-extrabold text-olive ${priceCls} leading-none whitespace-nowrap">${fmtNum(p.price)} <span class="text-[11px] font-bold text-gray-500">ج.م</span></div>
-              <div class="flex items-center gap-1 shrink-0 no-print">
-                ${(state.session && state.session.role === 'admin') ? `<button type="button" data-quick-edit="${esc(p.id)}" title="تعديل المنتج" class="bg-gold/25 hover:bg-gold/50 text-olive-dark border border-gold/60 font-bold ${sz === 'sm' ? 'text-[10px] p-1.5' : 'text-xs px-2 py-2'} rounded-xl flex items-center gap-1 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>${sz === 'sm' ? '' : '<span class="hidden sm:inline">تعديل</span>'}</button>` : ''}
-                <button type="button" data-compare="${esc(p.id)}" title="مقارنة بين صنفين" class="${(state.compareIds || []).includes(p.id) ? 'bg-gold text-olive-dark border-gold' : 'bg-cream hover:bg-olive-soft text-olive border-gray-200'} border font-bold ${sz === 'sm' ? 'p-1.5' : 'p-2'} rounded-xl flex items-center transition"><i data-lucide="scale" class="w-3.5 h-3.5"></i></button>
-                <button type="button" data-add-cart="${esc(p.id)}" class="bg-olive hover:bg-olive-dark text-white font-bold ${sz === 'sm' ? 'text-[11px] px-2.5 py-1.5' : 'text-xs px-3 py-2'} rounded-xl flex items-center gap-1 shadow-sm transition">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>أضف</span>
+            <!-- Footer: Flexible Price + Actions (Optimized for Medium / All Views) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gray-100 mt-auto">
+              <div class="font-extrabold text-olive ${priceCls} leading-tight whitespace-nowrap tabular-nums shrink-0">${fmtNum(p.price)} <span class="text-[11px] font-bold text-gray-500">ج.م</span></div>
+              <div class="flex flex-wrap items-center justify-end gap-1.5 min-w-0 flex-1 no-print">
+                ${hasPerm('editProduct') ? `<button type="button" data-quick-edit="${esc(p.id)}" title="تعديل المنتج" class="${sz === 'sm' ? 'h-8 w-8 justify-center' : 'h-9 px-2.5'} bg-gold/25 hover:bg-gold/50 text-olive-dark border border-gold/60 font-bold text-[11px] rounded-xl inline-flex items-center gap-1 shrink-0 whitespace-nowrap transition"><i data-lucide="pencil" class="w-3.5 h-3.5 shrink-0"></i>${sz === 'lg' ? '<span>تعديل</span>' : ''}</button>` : ''}
+                <button type="button" data-compare="${esc(p.id)}" title="مقارنة بين صنفين" class="${(state.compareIds || []).includes(p.id) ? 'bg-gold text-olive-dark border-gold shadow-sm' : 'bg-cream hover:bg-olive-soft text-olive border-olive/25'} border font-bold ${sz === 'sm' ? 'h-8 px-2 text-[10px]' : 'h-9 px-2.5 text-[11px]'} rounded-xl inline-flex items-center justify-center gap-1 shrink-0 whitespace-nowrap transition">
+                  <i data-lucide="scale" class="w-3.5 h-3.5 shrink-0"></i>${sz === 'sm' ? '' : '<span>مقارنة</span>'}
+                </button>
+                <button type="button" data-add-cart="${esc(p.id)}" class="bg-olive hover:bg-olive-dark text-white font-bold ${sz === 'sm' ? 'h-8 px-2.5 text-[11px]' : 'h-9 px-3 text-xs'} rounded-xl inline-flex items-center justify-center gap-1 shadow-sm shrink-0 whitespace-nowrap transition">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i><span>${sz === 'lg' ? 'أضف للسلة' : 'أضف'}</span>
                 </button>
               </div>
             </div>

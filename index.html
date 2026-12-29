@@ -160,6 +160,9 @@
         <button type="button" data-view-tab="offers" class="top-tab-btn bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-5 py-2 rounded-full flex items-center gap-2 transition">
           <i data-lucide="tag" class="w-4 h-4 text-gold"></i><span>العروض</span>
         </button>
+        <button type="button" data-view-tab="contact" class="top-tab-btn bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-4 py-2 rounded-full flex items-center gap-2 transition">
+          <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i><span>موقعنا وتواصل</span>
+        </button>
         <button type="button" data-view-tab="admin" id="nav-admin-btn" class="hidden top-tab-btn bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-4 py-2 rounded-full flex items-center gap-2 transition">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>لوحة الإدارة</span>
         </button>
@@ -331,6 +334,35 @@
     </section>
 
     <!-- ========= VIEW: ADMIN DASHBOARD ========= -->
+    <!-- VIEW: LOCATION & CONTACT (FLEXIBLE BRANCHES) -->
+    <section id="view-contact" class="hidden space-y-4">
+      <div class="bg-olive text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gold flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <span>موقعنا وتواصل معنا</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-white/90 mt-1">التراوي للجودة غاوي — يسعدنا تشريفكم في المعرض أو التواصل معنا مباشرة</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="tel:01000083878" class="tap-btn bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-xs px-4 rounded-xl inline-flex items-center gap-1.5 transition">
+            <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+            <span dir="ltr">01000083878</span>
+          </a>
+          <a href="https://wa.me/201000083878" target="_blank" rel="noopener" class="tap-btn bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 rounded-xl inline-flex items-center gap-1.5 shadow transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>واتساب مباشر</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="branches-grid" class="grid grid-cols-1 gap-4"></div>
+
+      <div class="bg-gold/15 border border-gold/40 rounded-2xl px-4 py-3 text-center text-xs font-extrabold text-olive-dark">
+        ليس لدينا فروع أخرى حالياً
+      </div>
+    </section>
+
     <section id="view-admin" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200/80 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -527,6 +559,9 @@
     </button>
     <button type="button" data-view-tab="offers" class="mob-tab-btn flex-1 py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-white/85">
       <i data-lucide="tag" class="w-5 h-5"></i><span>العروض</span>
+    </button>
+    <button type="button" data-view-tab="contact" class="mob-tab-btn flex-1 py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-white/85">
+      <i data-lucide="map-pin" class="w-5 h-5"></i><span>موقعنا</span>
     </button>
     <button type="button" id="mob-cart-btn" class="flex-1 py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-white/85 relative">
       <i data-lucide="shopping-bag" class="w-5 h-5"></i><span>السلة</span>
@@ -1321,6 +1356,71 @@
     }
 
     // View Switching
+    // =========================================================
+    // BRANCHES & CONTACT (Add a new object here for Branch #2)
+    // =========================================================
+    const BRANCHES = [
+      {
+        id: 'main',
+        name: 'الفرع الرئيسي — المحلة الكبرى',
+        badge: 'المعرض الرئيسي',
+        address: 'المحلة الكبرى – آخر شارع رموش، بعد تقاطع شارع سعد زغلول يمين، بميدان الصهاريج.',
+        hours: 'يومياً من 9 صباحاً إلى 7 مساءً',
+        phone: '01000083878',
+        whatsapp: '201000083878',
+        mapsUrl: 'https://maps.app.goo.gl/F1tQuoYhSf2ft2yr7',
+        embedUrl: 'https://maps.google.com/maps?q=' + encodeURIComponent('ميدان الصهاريج المحلة الكبرى') + '&z=16&output=embed',
+      },
+    ];
+
+    function renderBranches() {
+      const grid = document.getElementById('branches-grid');
+      if (!grid) return;
+      grid.className = BRANCHES.length > 1 ? 'grid grid-cols-1 lg:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4';
+      grid.innerHTML = BRANCHES.map(b => `
+        <article class="bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-olive">${esc(b.name)}</h3>
+              <span class="text-[11px] font-bold bg-gold/25 text-olive-dark border border-gold/50 px-2.5 py-0.5 rounded-full">${esc(b.badge)}</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm text-gray-700">
+              <div class="flex items-start gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-olive shrink-0 mt-0.5"></i>
+                <p class="font-semibold leading-relaxed">${esc(b.address)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-olive shrink-0"></i>
+                <p class="font-semibold">${esc(b.hours)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="phone-call" class="w-4 h-4 text-olive shrink-0"></i>
+                <p class="font-extrabold text-olive" dir="ltr">${esc(b.phone)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener" class="tap-btn flex-1 min-w-[150px] bg-olive hover:bg-olive-dark text-gold font-extrabold text-xs px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-sm transition">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                <span>فتح الاتجاهات في الخرائط</span>
+              </a>
+              <a href="https://wa.me/${esc(b.whatsapp)}" target="_blank" rel="noopener" class="tap-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>واتساب</span>
+              </a>
+              <a href="tel:${esc(b.phone)}" class="tap-btn bg-cream hover:bg-olive-soft text-olive border border-olive/25 font-bold text-xs px-4 py-2.5 rounded-xl inline-flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <span>اتصال</span>
+              </a>
+            </div>
+          </div>
+          <div class="w-full h-72 sm:h-80 bg-cream border-t border-gray-200">
+            <iframe src="${esc(b.embedUrl)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full border-0" title="${esc(b.name)}"></iframe>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
     function switchView(v) {
       if (v === 'admin' && !state.session) {
         document.getElementById('login-modal').classList.remove('hidden');
@@ -1329,6 +1429,9 @@
       document.getElementById('view-store').classList.toggle('hidden', v !== 'store');
       const vo = document.getElementById('view-offers');
       if (vo) vo.classList.toggle('hidden', v !== 'offers');
+      const vc = document.getElementById('view-contact');
+      if (vc) vc.classList.toggle('hidden', v !== 'contact');
+      if (v === 'contact' && typeof renderBranches === 'function') renderBranches();
       document.getElementById('view-admin').classList.toggle('hidden', v !== 'admin');
 
       document.querySelectorAll('.top-tab-btn').forEach(b => {
